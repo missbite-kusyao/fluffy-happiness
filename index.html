@@ -11,7 +11,6 @@
 </head>
 <body>
 
-  <!-- Floating ambient particles -->
   <div class="ambient-bg" aria-hidden="true">
     <span class="float-deco" style="top: 8%; left: 6%; animation-delay: 0s;">♡</span>
     <span class="float-deco" style="top: 18%; right: 9%; animation-delay: 1.5s;">୨୧</span>
@@ -20,7 +19,6 @@
     <span class="float-deco" style="top: 85%; left: 10%; animation-delay: 3.4s;">✦</span>
   </div>
 
-  <!-- Top Aesthetic Status Bar -->
   <header class="top-bar">
     <div class="status-left">
       <span class="pixel-badge">♡ SYSTEM.ONLINE</span>
@@ -35,7 +33,6 @@
   </header>
 
   <main class="container">
-    <!-- Hero Window -->
     <section class="retro-window hero-window">
       <div class="window-header">
         <div class="window-title">
@@ -50,7 +47,6 @@
       </div>
 
       <div class="window-body hero-body">
-        <!-- Custom SVG Gothic Cute Ribbon -->
         <div class="ribbon-emblem" aria-hidden="true">
           <svg width="110" height="58" viewBox="0 0 110 58" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M52 28C40 12 14 6 10 22C6 38 34 40 52 30Z" fill="#FF66A3" stroke="#181216" stroke-width="2.5"/>
@@ -70,7 +66,6 @@
           Заповніть милу анкету нижче, щоб забронювати місце для вашого малюка в нашому затишному садочку ♡
         </p>
 
-        <!-- Custom SVG Bunny Mascot Badge -->
         <div class="mascot-pill">
           <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="11" cy="8" rx="3.2" ry="7" transform="rotate(-10 11 8)" fill="#FFF5F9" stroke="#181216" stroke-width="2"/>
@@ -87,7 +82,6 @@
           <span>Прийом заявок на 2026–2027 навчальний рік відкрито!</span>
         </div>
 
-        <!-- Live Progress Indicator -->
         <div class="progress-wrapper">
           <div class="progress-meta">
             <span>Прогрес заповнення анкети</span>
@@ -101,10 +95,8 @@
       <div class="lace-border" aria-hidden="true"></div>
     </section>
 
-    <!-- Registration Form -->
     <form id="kindergartenForm" novalidate>
 
-      <!-- SECTION 1: Child Data -->
       <section class="retro-window form-window">
         <div class="window-header">
           <div class="window-title">
@@ -162,7 +154,6 @@
         </div>
       </section>
 
-      <!-- SECTION 2: Group & Schedule -->
       <section class="retro-window form-window">
         <div class="window-header">
           <div class="window-title">
@@ -221,7 +212,6 @@
         </div>
       </section>
 
-      <!-- SECTION 3: Parent / Guardian Info -->
       <section class="retro-window form-window">
         <div class="window-header">
           <div class="window-title">
@@ -271,8 +261,6 @@
           </div>
         </div>
       </section>
-
-      <!-- SECTION 4: Health & Additional Notes -->
       <section class="retro-window form-window">
         <div class="window-header">
           <div class="window-title">
@@ -319,7 +307,6 @@
 
           <div class="lace-divider" aria-hidden="true">୨୧ ┈┈┈┈┈ ♡ ┈┈┈┈┈ ୨୧</div>
 
-          <!-- Form Action Buttons -->
           <div class="form-actions">
             <button type="button" id="resetBtn" class="btn-secondary">
               <span>✕ Очистити</span>
@@ -337,7 +324,6 @@
     </footer>
   </main>
 
-  <!-- Confirmation Modal -->
   <div class="modal-backdrop" id="successModal" hidden>
     <div class="retro-window modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="window-header">
@@ -362,7 +348,6 @@
         </div>
 
         <div class="summary-card" id="summaryContent">
-          <!-- Populated dynamically via JS -->
         </div>
 
         <button type="button" id="closeModalBtn" class="btn-primary full-btn">
@@ -371,8 +356,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Click sparkle container -->
   <div id="clickSparkles" aria-hidden="true"></div>
 
   <script src="script.js"></script>
