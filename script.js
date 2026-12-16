@@ -25,9 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const copyTicketBtn = document.getElementById('copyTicketBtn');
   const summaryContent = document.getElementById('summaryContent');
 
-  // -----------------------------------------
-  // 1. Theme Switcher (Jirai Dark <-> Pastel Cute)
-  // -----------------------------------------
   themeToggle.addEventListener('click', () => {
     const current = htmlEl.getAttribute('data-theme');
     const next = current === 'dark' ? 'pastel' : 'dark';
@@ -41,16 +38,10 @@ document.addEventListener('DOMContentLoaded', () => {
       themeLabel.textContent = 'Jirai Dark';
     }
   });
-
-  // -----------------------------------------
-  // 2. Date Constraints & Age / Group Auto-Helper
-  // -----------------------------------------
   const today = new Date();
   const todayStr = today.toISOString().split('T')[0];
   childDobInput.max = todayStr;
   startDateInput.min = todayStr;
-
-  // Default desired start date: September 1 of current or next year
   const defaultStart = new Date(today.getFullYear(), 8, 1);
   if (defaultStart < today) {
     defaultStart.setFullYear(today.getFullYear() + 1);
@@ -100,9 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateProgress();
   });
 
-  // -----------------------------------------
-  // 3. Phone Formatting (+380)
-  // -----------------------------------------
   parentPhoneInput.addEventListener('input', (e) => {
     let digits = e.target.value.replace(/\D/g, '');
     if (digits.startsWith('380')) {
@@ -123,16 +111,9 @@ document.addEventListener('DOMContentLoaded', () => {
     updateProgress();
   });
 
-  // -----------------------------------------
-  // 4. Conditional Privilege Field
-  // -----------------------------------------
   hasPrivilegeCheck.addEventListener('change', () => {
     privilegeField.hidden = !hasPrivilegeCheck.checked;
   });
-
-  // -----------------------------------------
-  // 5. Live Progress Bar Calculation
-  // -----------------------------------------
   const requiredFields = [
     () => document.getElementById('childFullName').value.trim().length >= 5,
     () => Boolean(childDobInput.value),
@@ -158,9 +139,6 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('change', updateProgress);
   updateProgress();
 
-  // -----------------------------------------
-  // 6. Validation Helpers
-  // -----------------------------------------
   function setFieldError(id, message) {
     const errEl = document.getElementById(`err-${id}`);
     if (errEl) {
@@ -248,9 +226,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return isValid;
   }
 
-  // -----------------------------------------
-  // 7. Form Submit & Ticket Modal
-  // -----------------------------------------
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
@@ -262,7 +237,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Generate unique queue code
     const randomDigits = Math.floor(1000 + Math.random() * 9000);
     const ticketCode = `KU-2026-${randomDigits}`;
     ticketNumberEl.textContent = ticketCode;
@@ -302,7 +276,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return div.innerHTML;
   }
 
-  // Copy Ticket Button
   copyTicketBtn.addEventListener('click', () => {
     navigator.clipboard?.writeText(ticketNumberEl.textContent);
     const prev = copyTicketBtn.textContent;
@@ -312,7 +285,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1800);
   });
 
-  // Close Modal
   function closeModal() {
     successModal.hidden = true;
   }
@@ -322,7 +294,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === successModal) closeModal();
   });
 
-  // Reset Form
   resetBtn.addEventListener('click', () => {
     form.reset();
     privilegeField.hidden = true;
@@ -333,9 +304,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateProgress();
   });
 
-  // -----------------------------------------
-  // 8. Cute Click Sparkles (♡ / ୨୧ / ✦)
-  // -----------------------------------------
   const sparkleContainer = document.getElementById('clickSparkles');
   const symbols = ['♡', '୨୧', '✦', '♱', '🎀'];
 
